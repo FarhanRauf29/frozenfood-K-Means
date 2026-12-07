@@ -67,6 +67,8 @@ Proyek ini memakai Dockerfile dengan FrankenPHP untuk Vercel Container Runtime. 
    ```
 
    Buat nilai `APP_KEY` satu kali dengan `php artisan key:generate --show`. Jangan masukkan `.env` atau rahasia ke Git. Gunakan `DB_URL` dengan TLS sesuai format connection string dari provider.
+
+   Integrasi Neon di Vercel dapat membuat variabel `DB_DATABASE_URL`; konfigurasi PostgreSQL menerima variabel tersebut sebagai fallback jika `DB_URL` tidak tersedia.
 3. Jalankan migrasi terhadap database produksi dari komputer yang memiliki PHP dan ekstensi `pdo_pgsql`, setelah mengatur `DB_CONNECTION=pgsql` dan `DB_URL` yang sama di `.env` lokal:
 
    ```powershell
